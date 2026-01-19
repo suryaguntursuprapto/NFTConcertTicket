@@ -8,6 +8,7 @@ import Concerts from './pages/Concerts'
 import ConcertDetail from './pages/ConcertDetail'
 import MyTickets from './pages/MyTickets'
 import Marketplace from './pages/Marketplace'
+import Market from './pages/Market'
 import VendorDashboard from './pages/VendorDashboard'
 import CreateConcert from './pages/CreateConcert'
 
@@ -229,6 +230,7 @@ function App() {
                 <main className="main-content">
                     <Routes>
                         <Route path="/" element={<Home />} />
+                        <Route path="/market" element={<Market />} />
                         <Route path="/concerts" element={<Concerts />} />
                         <Route path="/concert/:address" element={<ConcertDetail />} />
                         <Route path="/my-tickets" element={<MyTickets />} />

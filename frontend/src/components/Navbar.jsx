@@ -1,10 +1,11 @@
 import { useState, useContext, useRef, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Web3Context } from '../App'
 
 function Navbar() {
     const { account, connectWallet, disconnectWallet, isLoading, chainId } = useContext(Web3Context)
     const location = useLocation()
+    const navigate = useNavigate()
     const [showWalletMenu, setShowWalletMenu] = useState(false)
     const [showConnectModal, setShowConnectModal] = useState(false)
     const menuRef = useRef(null)
@@ -26,6 +27,7 @@ function Navbar() {
     }
 
     const isActive = (path) => location.pathname === path
+    const isMarketActive = () => location.pathname === '/market' || location.pathname === '/concerts' || location.pathname === '/marketplace'
 
     const getNetworkName = () => {
         if (chainId === 11155111) return '🟢 Sepolia'
@@ -70,28 +72,24 @@ function Navbar() {
         setShowWalletMenu(false)
     }
 
+    const handleNavigate = (path) => {
+        setShowWalletMenu(false)
+        navigate(path)
+    }
+
     return (
         <>
             <nav className="navbar">
                 <Link to="/" className="navbar-brand">
-                    🎵 <span>ConcertTix</span>
+                    🎵 <span>Synchro</span>
                 </Link>
 
                 <div className="navbar-links">
                     <Link to="/" className={isActive('/') ? 'active' : ''}>
                         Home
                     </Link>
-                    <Link to="/concerts" className={isActive('/concerts') ? 'active' : ''}>
-                        Concerts
-                    </Link>
-                    <Link to="/marketplace" className={isActive('/marketplace') ? 'active' : ''}>
-                        Marketplace
-                    </Link>
-                    <Link to="/my-tickets" className={isActive('/my-tickets') ? 'active' : ''}>
-                        My Tickets
-                    </Link>
-                    <Link to="/vendor" className={location.pathname.startsWith('/vendor') ? 'active' : ''}>
-                        Vendor
+                    <Link to="/market" className={isMarketActive() ? 'active' : ''}>
+                        Market
                     </Link>
                 </div>
 
@@ -122,6 +120,13 @@ function Navbar() {
                                 </div>
 
                                 <div className="wallet-menu-items">
+                                    <button className="wallet-menu-item" onClick={() => handleNavigate('/my-tickets')}>
+                                        🎫 My Tickets
+                                    </button>
+                                    <button className="wallet-menu-item" onClick={() => handleNavigate('/vendor')}>
+                                        🏪 Vendor Dashboard
+                                    </button>
+                                    <hr style={{ border: 'none', borderTop: '1px solid var(--glass-border)', margin: '0.5rem 0' }} />
                                     <button className="wallet-menu-item" onClick={copyAddress}>
                                         📋 Copy Address
                                     </button>
