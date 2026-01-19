@@ -1,4 +1,4 @@
-# 🎵 ConcertTix - Blockchain NFT Ticketing System
+# 🎵 Synchro - Blockchain NFT Ticketing System
 
 A decentralized concert ticketing platform built on Ethereum Sepolia with NFT-based tickets and secondary marketplace.
 
